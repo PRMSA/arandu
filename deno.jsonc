@@ -1,0 +1,30 @@
+{
+  "imports": {
+    "@/": "./",
+    "@openai/openai": "jsr:@openai/openai@^6.46.0",
+    "@std/cli": "jsr:@std/cli@^1.0.32",
+    "@std/fmt": "jsr:@std/fmt@^1.0.10",
+    "effect": "npm:effect@^3.21.4",
+  },
+  "tasks": {
+    // --allow-net=\"api.cerebras.ai\" 
+    "run": "deno -P --env-file=.env --env-file=.env.secrets main.ts",
+  }
+  "permissions": {
+    "default": {
+      "net": {
+	"allow": [
+	  "api.cerebras.ai:443",
+	  "api.novita.ai:443"
+	],
+      },
+      "env": {
+	"allow": [
+	  "DEFAULT_API_KEY",
+	  "DEFAULT_BASE_URL",
+	],
+	"ignore": true,
+      },
+    }
+  }
+}
