@@ -1,7 +1,6 @@
 import { 
   OpenAI, 
   type ClientOptions,
-  type ChatCompletion,
 } from "@openai/openai";
 import { parseArgs } from "@std/cli/parse-args";
 import {
@@ -23,7 +22,7 @@ Deno.stdout.write(new TextEncoder().encode(
 
 const messages = [
   {role: "user", "content": await readStdin()}
-]
+];
 
 const copt: ClientOptions = {
   apiKey: getAPIKey(),
@@ -34,6 +33,7 @@ const openai = new OpenAI(copt);
 
 const res = await sendMessage(openai, {
   model: args?.m,
+  // @ts-expect-error Ignora erro que diz que o campo `name` é obrigatório no tipo 'ChatCompletionFunctionMessageParam' sendo que está deprecado na lib OpenAi e não está sendo usado nesse programa
   messages,
   reasoning_effort: "medium",
   //verbosity: "low"

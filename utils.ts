@@ -14,7 +14,7 @@ export function getBaseURL(): string{
   return url;
 }
 
-export async function readStdin(): string{
-  const input = await new Response(Deno.stdin.readable).text();
+export async function readStdin(): Promise<string>{
+  const input = new Response(Deno.stdin.readable).text();
   return input;
 }

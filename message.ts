@@ -1,6 +1,10 @@
 import {Effect, Exit, Cause} from "effect";
+import { 
+  OpenAI, 
+  type ClientOptions,
+} from "@openai/openai";
 
-export function sendMessage(openai, cc: ChatCompletion){
+export async function sendMessage(openai: OpenAI, cc: OpenAI.ChatCompletionCreateParamsNonStreaming):Promise<Exit.Exit<OpenAI.ChatCompletion,Error>>{
   return Effect.runPromiseExit(
    Effect.tryPromise({
     try: () => {
