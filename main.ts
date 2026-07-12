@@ -32,7 +32,7 @@ const copt: ClientOptions = {
 const openai = new OpenAI(copt);
 
 const res = await sendMessage(openai, {
-  model: args?.m,
+  model: model,
   // @ts-expect-error Ignora erro que diz que o campo `name` é obrigatório no tipo 'ChatCompletionFunctionMessageParam' sendo que está deprecado na lib OpenAi e não está sendo usado nesse programa
   messages,
   reasoning_effort: "medium",
