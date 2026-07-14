@@ -17,8 +17,6 @@ import {configOptions} from "@/terminal-options.ts";
 
 const args = parseArgs(Deno.args);
 
-
-
 const params = configOptions(args, [ 
   [
     "model", 
@@ -30,10 +28,11 @@ const params = configOptions(args, [
   //vervosity
 ]);
 
-
-Deno.stdout.write(new TextEncoder().encode(
-  ">>> "
-));
+if(Deno.stdin.isTerminal()){
+  Deno.stdout.writeSync(new TextEncoder().encode(
+    ">>> "
+  ));
+}
 
 const messages: OpenAI.ChatCompletionUserMessageParam[] = [
   {role: "user", "content": await readStdin()}
