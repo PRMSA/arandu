@@ -12,15 +12,30 @@ import {
   cyan, red
 } from "@std/fmt/colors";
 import { sendMessage } from "@/message.ts";
-import {Effect, Exit, Cause} from "effect";
+import {Exit, Cause} from "effect";
+import {configOptions} from "@/terminal-options.ts";
 
 const args = parseArgs(Deno.args);
-const model = args?.m || args?.model || "gpt-oss-120b";
+
+
+
+const params = configOptions(args, [ 
+  [
+    "model", 
+    "m", "model", "gpt-oss-120b"],
+  [
+    "reasoning_effort", 
+    "r", "reasoning", "medium"
+  ],
+  //vervosity
+]);
+
+
 Deno.stdout.write(new TextEncoder().encode(
   ">>> "
 ));
 
-const messages = [
+const messages: OpenAI.ChatCompletionUserMessageParam[] = [
   {role: "user", "content": await readStdin()}
 ];
 
@@ -32,11 +47,8 @@ const copt: ClientOptions = {
 const openai = new OpenAI(copt);
 
 const res = await sendMessage(openai, {
-  model: model,
-  // @ts-expect-error Ignora erro que diz que o campo `name` é obrigatório no tipo 'ChatCompletionFunctionMessageParam' sendo que está deprecado na lib OpenAi e não está sendo usado nesse programa
   messages,
-  reasoning_effort: "medium",
-  //verbosity: "low"
+  ...params
 });
 
 Exit.match(res, {
