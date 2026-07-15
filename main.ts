@@ -12,7 +12,7 @@ import { setEndpointAuth } from "@/endpoint-config.ts";
 
 const args = parseArgs(Deno.args);
 
-const params = configOptions(args, [ 
+const {system, ...params} = configOptions(args, [ 
   [
     "model", 
     "m", "model", "gpt-oss-120b"],
@@ -21,7 +21,7 @@ const params = configOptions(args, [
     "r", "reasoning", "medium"
   ],
   [
-    "system_prompt",
+    "system",
     "p", "system", ""//possível falha?
   ]
   //vervosity
@@ -33,9 +33,18 @@ if(Deno.stdin.isTerminal()){
   ));
 }
 
-const messages: OpenAI.ChatCompletionUserMessageParam[] = [
-  {role: "user", "content": await readStdin()}
+const messages: OpenAI.ChatCompletionMessageParam[] = [
+  {
+    role: "system", 
+    content: system
+  },
+  {
+    role: "user", 
+    content: await readStdin()
+  }
 ];
+
+
 
 
 const openai = new OpenAI(setEndpointAuth());
