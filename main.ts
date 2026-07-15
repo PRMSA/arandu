@@ -1,13 +1,10 @@
-import { 
-  OpenAI, 
-  type ClientOptions,
-} from "@openai/openai";
+import { OpenAI } from "@openai/openai";
 import { parseArgs } from "@std/cli/parse-args";
 import { readStdin } from "@/utils.ts";
 import { cyan, red } from "@std/fmt/colors";
 import { sendMessage } from "@/message.ts";
-import {Exit, Cause} from "effect";
-import {configOptions} from "@/terminal-options.ts";
+import { Exit, Cause } from "effect";
+import { configOptions } from "@/terminal-options.ts";
 import { setEndpointAuth } from "@/endpoint-config.ts";
 
 const args = parseArgs(Deno.args);
@@ -23,20 +20,25 @@ const {system, message, ...params} = configOptions(args, [
   ],
   [
     "system",
-    "p", "system", ""
+    "s", "system", ""
   ],
   [
     "message",
-    "", "message", ""
+    "p", "prompt", ""
   ]
   //vervosity
-]);
+], (key, v)=>{
+  if(typeof v === "boolean"){
+    throw new Error(`option "${key}" must have a no boolen value`)
+  }
+});
 
 if(Deno.stdin.isTerminal() && !message){
   Deno.stdout.writeSync(new TextEncoder().encode(
     ">>> "
   ));
 }
+
 
 const messages: OpenAI.ChatCompletionMessageParam[] = [
   {
@@ -57,7 +59,7 @@ const openai = new OpenAI(setEndpointAuth());
 const res = await sendMessage(openai, {
   messages,
   ...params
-});
+} as OpenAI.ChatCompletionCreateParamsNonStreaming);
 
 Exit.match(res, {
   onSuccess: (res) => {

@@ -11,6 +11,8 @@ interface OptionObjectSetting {
 function configOptionsWithArray(
   programArgs: Record<string, any>,
   optionsSettings: OptionArraySetting[],
+  guardFn: (key:string,v:string|boolean)=>void,
+
 ): Record<string, string> {
   const optionsMap: Record<string, string> = {};
   optionsSettings.forEach((
@@ -21,6 +23,7 @@ function configOptionsWithArray(
       programArgs[primaryArg] 
       ?? programArgs[secondaryArg] 
       ?? defaultValue;
+    guardFn(key, optionsMap[key]);
   });
   return optionsMap;
 }
@@ -28,6 +31,8 @@ function configOptionsWithArray(
 function configOptionsWithObject(
   programArgs: Record<string, any>,
   optionsSettings: OptionObjectSetting[],
+  guardFn: (key:string,v:string|boolean)=>void,
+
 ): Record<string, string> {
   const optionsMap: Record<string, string> = {};
   optionsSettings.forEach((
@@ -38,13 +43,25 @@ function configOptionsWithObject(
       programArgs[primaryArg] 
       ?? programArgs[secondaryArg] 
       ?? defaultValue;
+    guardFn(key, optionsMap[key]);
   });
   return optionsMap;
 }
 
 export function configOptions(
   programArgs: Record<string, any>,
-  optionsSettings: OptionObjectSetting[] | OptionArraySetting[]
+  optionsSettings: OptionArraySetting[],
+  guardFn: (key:string,v:string|boolean)=>void,
+): Record<string, string>;
+export function configOptions(
+  programArgs: Record<string, any>,
+  optionsSettings: OptionObjectSetting[],
+  guardFn: (key:string,v:string|boolean)=>void,
+): Record<string, string>;
+export function configOptions(
+  programArgs: Record<string, any>,
+  optionsSettings: any,
+  guardFn: (key:string,v:string|boolean)=>void,
 ): Record<string, string> {
   
   if (optionsSettings.length === 0) {
@@ -55,12 +72,12 @@ export function configOptions(
 
   
   if (Array.isArray(firstItem)) {
-    return configOptionsWithArray(programArgs, optionsSettings);
+    return configOptionsWithArray(programArgs, optionsSettings, guardFn);
   }
 
   
   if (firstItem !== null && typeof firstItem === "object") {
-    return configOptionsWithObject(programArgs, optionsSettings);
+    return configOptionsWithObject(programArgs, optionsSettings, guardFn);
   }
 
   
