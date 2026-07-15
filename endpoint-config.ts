@@ -1,3 +1,5 @@
+import {ClientOptions} from "@openai/openai"
+
 export function getAPIKey(): string{
   const key: string|undefined = Deno.env.get("DEFAULT_API_KEY");
   if(!key){
@@ -14,7 +16,7 @@ export function getBaseURL(): string{
   return url;
 }
 
-export function setEndpointAuth(baseUrl: string, apiKey: string){
+export function setEndpointAuth(baseUrl: string = "", apiKey: string = ""){
   const endpointAuth: ClientOptions = {
     apiKey: apiKey || getAPIKey(),
     baseURL: baseUrl || getBaseURL()
