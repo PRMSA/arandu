@@ -3,17 +3,12 @@ import {
   type ClientOptions,
 } from "@openai/openai";
 import { parseArgs } from "@std/cli/parse-args";
-import {
-  getAPIKey, 
-  getBaseURL,
-  readStdin
-} from "@/utils.ts";
-import {
-  cyan, red
-} from "@std/fmt/colors";
+import { readStdin } from "@/utils.ts";
+import { cyan, red } from "@std/fmt/colors";
 import { sendMessage } from "@/message.ts";
 import {Exit, Cause} from "effect";
 import {configOptions} from "@/terminal-options.ts";
+import { setEndpointAuth } from "@/endpoint-config.ts";
 
 const args = parseArgs(Deno.args);
 
@@ -25,6 +20,10 @@ const params = configOptions(args, [
     "reasoning_effort", 
     "r", "reasoning", "medium"
   ],
+  [
+    "system_prompt",
+    "p", "system", ""//possível falha?
+  ]
   //vervosity
 ]);
 
@@ -38,12 +37,8 @@ const messages: OpenAI.ChatCompletionUserMessageParam[] = [
   {role: "user", "content": await readStdin()}
 ];
 
-const copt: ClientOptions = {
-  apiKey: getAPIKey(),
-  baseURL: getBaseURL()
-}
 
-const openai = new OpenAI(copt);
+const openai = new OpenAI(setEndpointAuth());
 
 const res = await sendMessage(openai, {
   messages,
