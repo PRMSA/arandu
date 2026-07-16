@@ -1,6 +1,6 @@
 import { OpenAI } from "@openai/openai";
 import { parseArgs } from "@std/cli/parse-args";
-import { readStdin } from "@/utils.ts";
+import { readStdin } from "@/stdin.helper.ts";
 import { cyan, red } from "@std/fmt/colors";
 import { sendMessage } from "@/message.ts";
 import { Exit, Cause } from "effect";
