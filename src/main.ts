@@ -66,7 +66,7 @@ const res = await sendMessage(openai, {
 
 Exit.match(res, {
   onSuccess: (res) => {
-    console.log(res.choices[0])
+    console.log(cyan(res.choices[0].message.content))
   },
   onFailure: (cause) => {
     console.log(red(Cause.pretty(cause)))
