@@ -8,7 +8,7 @@ interface OptionObjectSetting {
 }
 
 
-function configOptionsWithArray(
+function cliOptionsWithArray(
   programArgs: Record<string, any>,
   optionsSettings: OptionArraySetting[],
   guardFn: (key:string,v:string|boolean)=>void,
@@ -28,7 +28,7 @@ function configOptionsWithArray(
   return optionsMap;
 }
 
-function configOptionsWithObject(
+function cliOptionsWithObject(
   programArgs: Record<string, any>,
   optionsSettings: OptionObjectSetting[],
   guardFn: (key:string,v:string|boolean)=>void,
@@ -48,17 +48,17 @@ function configOptionsWithObject(
   return optionsMap;
 }
 
-export function configOptions(
+export function cliOptions(
   programArgs: Record<string, any>,
   optionsSettings: OptionArraySetting[],
   guardFn: (key:string,v:string|boolean)=>void,
 ): Record<string, string>;
-export function configOptions(
+export function cliOptions(
   programArgs: Record<string, any>,
   optionsSettings: OptionObjectSetting[],
   guardFn: (key:string,v:string|boolean)=>void,
 ): Record<string, string>;
-export function configOptions(
+export function cliOptions(
   programArgs: Record<string, any>,
   optionsSettings: any,
   guardFn: (key:string,v:string|boolean)=>void,
@@ -72,12 +72,12 @@ export function configOptions(
 
   
   if (Array.isArray(firstItem)) {
-    return configOptionsWithArray(programArgs, optionsSettings, guardFn);
+    return cliOptionsWithArray(programArgs, optionsSettings, guardFn);
   }
 
   
   if (firstItem !== null && typeof firstItem === "object") {
-    return configOptionsWithObject(programArgs, optionsSettings, guardFn);
+    return cliOptionsWithObject(programArgs, optionsSettings, guardFn);
   }
 
   

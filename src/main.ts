@@ -4,12 +4,12 @@ import { readStdin } from "@/utils.ts";
 import { cyan, red } from "@std/fmt/colors";
 import { sendMessage } from "@/message.ts";
 import { Exit, Cause } from "effect";
-import { configOptions } from "@/terminal-options.ts";
-import { setEndpointAuth } from "@/endpoint-config.ts";
+import { cliOptions } from "@/cli_options.ts";
+import { setEndpointAuth } from "@/endpoint_config.ts";
 
 const args = parseArgs(Deno.args);
 
-const {system, message, ...params} = configOptions(args, [ 
+const {system, message, ...params} = cliOptions(args, [ 
   [
     "model", 
     "m", "model", "gpt-oss-120b"
@@ -50,7 +50,7 @@ const messages: OpenAI.ChatCompletionMessageParam[] = [
   },
   {
     role: "user", 
-    content: message + readin ?? await readStdin(true)
+    content: message + (readin ?? await readStdin(false))
   }
 ];
 
