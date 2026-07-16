@@ -1,7 +1,7 @@
 import {ClientOptions} from "@openai/openai"
 
 export function getAPIKey(): string{
-  const key: string|undefined = Deno.env.get("DEFAULT_API_KEY");
+  const key: string|undefined = Deno.env.get("ARANDU_API_KEY");
   if(!key){
     throw new Error("Api Key not defined")
   }
@@ -9,7 +9,7 @@ export function getAPIKey(): string{
 }
 
 export function getBaseURL(): string{
-  const url: string|undefined = Deno.env.get("DEFAULT_BASE_URL");
+  const url: string|undefined = Deno.env.get("ARANDU_BASE_URL");
   if(!url){
     throw new Error("base url not defined")
   }

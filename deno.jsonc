@@ -20,8 +20,8 @@
       },
       "env": {
 	"allow": [
-	  "DEFAULT_API_KEY",
-	  "DEFAULT_BASE_URL",
+	  "ARANDU_API_KEY",
+	  "ARANDU_BASE_URL",
 	],
 	"ignore": true,
       },
