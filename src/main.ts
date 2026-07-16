@@ -33,10 +33,13 @@ const {system, message, ...params} = configOptions(args, [
   }
 });
 
+let readin;
+
 if(Deno.stdin.isTerminal() && !message){
   Deno.stdout.writeSync(new TextEncoder().encode(
     ">>> "
   ));
+  readin = await readStdin(true);
 }
 
 
@@ -47,7 +50,7 @@ const messages: OpenAI.ChatCompletionMessageParam[] = [
   },
   {
     role: "user", 
-    content: message + await readStdin()
+    content: message + readin ?? await readStdin(true)
   }
 ];
 

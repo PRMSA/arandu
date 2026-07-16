@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 
-export async function readStdin(): Promise<string>{
+export async function readStdin(stdin: boolean): Promise<string>{
   const input = Effect.promise(()=>
       new Response(Deno.stdin.readable).text()
   );
@@ -12,5 +12,8 @@ export async function readStdin(): Promise<string>{
       return "";
     }
   }))
-  return Effect.runPromise(timeout);
+  if(!stdin)
+    return Effect.runPromise(timeout);
+  else
+    return Effect.runPromise(input)
 }
