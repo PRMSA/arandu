@@ -14,12 +14,31 @@ Arandu é uma interface de linha de comando minimalista e poderosa para interagi
 
 ## ⚙️ Configuração
 
-O projeto utiliza variáveis de ambiente para autenticação e definição do endpoint. Crie um arquivo `.env` ou `.env.secrets` na raiz do projeto:
-
+O projeto utiliza variáveis de ambiente para autenticação e definição do endpoint. Crie um arquivo `.env` e `.env.secrets` na raiz do projeto.
+Em .env.secrets coloque sua api key:
 ```env
 ARANDU_API_KEY=seu_token_aqui
+```
+Em .env coloque a base url compatível com a api da open ai:
+```env
 ARANDU_BASE_URL=https://api.cerebras.ai/v1 # ou outro endpoint compatível
 ```
+
+## Como usar como utilitário
+Primeiro instala globalmente e depois inicia as variáveis no ambiente
+```bash
+deno task g-install
+set -a
+. .env
+. .env.secrets
+set +a
+```
+Feito isso é só usar:
+```bash
+arandu -p "hi"
+```
+
+
 
 ## 🚀 Como Executar
 
