@@ -2,7 +2,8 @@
 Arandu é uma interface de linha de comando minimalista e poderosa para interagir com modelos de linguagem (LLMs) que utilizam a API compatível com OpenAI. Desenvolvido com **Deno**, **TypeScript** e **Effect**, o projeto foca em simplicidade, tipagem forte e robustez no tratamento de erros.
 
 ## ✨ Características
-                                                - 🚀 **Interação Flexível**: Envie prompts diretamente via argumentos de CLI, modo interativo ou pelos pipes do termibal.
+
+- 🚀 **Interação Flexível**: Envie prompts diretamente via argumentos de CLI, modo interativo ou pelos pipes do terminal.
 - ⚙️ **Configurável**: Suporte a customização de `model`, `system prompt` e `reasoning_effort`.
 - 🌐 **Multi-Provider**: Configurável para funcionar com qualquer endpoint compatível com OpenAI (ex: Cerebras, Novita, OpenAI).
 - 🛡️ **Tratamento de Erros**: Implementado com a biblioteca `effect` para garantir que falhas na API ou no ambiente sejam tratadas graciosamente.
