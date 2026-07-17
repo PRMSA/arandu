@@ -9,6 +9,7 @@
   "tasks": {
     // --allow-net=\"api.cerebras.ai\" 
     "run": "deno -P --env-file=.env --env-file=.env.secrets ./src/main.ts",
+    "g-install": "deno install -gf -n arandu --allow-net --allow-env --config=deno.jsonc src/main.ts" 
   }
   "permissions": {
     "default": {
