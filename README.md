@@ -15,6 +15,7 @@ Arandu é uma interface de linha de comando minimalista e poderosa para interagi
 ## ⚙️ Configuração
 
 O projeto utiliza variáveis de ambiente para autenticação e definição do endpoint. Crie um arquivo `.env` e `.env.secrets` na raiz do projeto.
+
 Em .env.secrets coloque sua api key:
 ```env
 ARANDU_API_KEY=seu_token_aqui
