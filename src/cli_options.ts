@@ -2,8 +2,8 @@ type OptionArraySetting = [string, string, string, string];
 
 interface OptionObjectSetting {
   key: string;
-  primaryArg: string;
-  secondaryArg: string;
+  option: string;
+  shortOption: string;
   defaultValue: string;
 }
 
@@ -16,12 +16,12 @@ function cliOptionsWithArray(
 ): Record<string, string> {
   const optionsMap: Record<string, string> = {};
   optionsSettings.forEach((
-    [key, primaryArg, 
-     secondaryArg, defaultValue
+    [key, option, 
+     shortOption, defaultValue
     ]) => {
     optionsMap[key] = 
-      programArgs[primaryArg] 
-      ?? programArgs[secondaryArg] 
+      programArgs[option] 
+      ?? programArgs[shortOption] 
       ?? defaultValue;
     guardFn(key, optionsMap[key]);
   });
@@ -36,12 +36,12 @@ function cliOptionsWithObject(
 ): Record<string, string> {
   const optionsMap: Record<string, string> = {};
   optionsSettings.forEach((
-    { key, primaryArg, 
-      secondaryArg, defaultValue 
+    { key, option, 
+      shortOption, defaultValue 
     }) => {
     optionsMap[key] = 
-      programArgs[primaryArg] 
-      ?? programArgs[secondaryArg] 
+      programArgs[option] 
+      ?? programArgs[shortOption] 
       ?? defaultValue;
     guardFn(key, optionsMap[key]);
   });
