@@ -88,10 +88,10 @@ cat main.ts | deno task run -p "explique o arquivo"
 
 ## 🏗️ Arquitetura Técnica
 
-- **`main.ts`**: Ponto de entrada; gerencia a orquestração entre argumentos de CLI, entrada de usuário e chamada de API.
-- **`cli_options.ts`**: Utilitário genérico para parse de argumentos com suporte a valores padrão e validações.
+- **`cli.ts`**: Ponto de entrada; gerencia a orquestração entre argumentos de CLI, entrada de usuário e chamada de API.
+- **`objectMapper.ts`**: Utilitário genérico para parse de argumentos com suporte a valores padrão e validações.
 - **`endpoint_config.ts`**: Gerencia a recuperação de credenciais e configuração do cliente OpenAI.
-- **`message.ts`**: Encapsula a lógica de envio de mensagens utilizando `Effect.tryPromise` para captura de exceções.
+- **`Message.ts`**: Encapsula a lógica de gerenciamento e envio de mensagens utilizando `Effect.tryPromise` para captura de exceções.
 - **`stdin.helper.ts`**: Manipula a leitura de entrada do teclado com suporte a timeouts.
 
 ## 📄 Licença
