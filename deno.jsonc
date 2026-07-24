@@ -9,6 +9,7 @@
   "tasks": {
     // --allow-net=\"api.cerebras.ai\" 
     "run": "deno -P --env-file=.env --env-file=.env.secrets ./src/cli.ts",
+    "comm-msg": "git diff | arandu -p \"message to conventiobal commit with scope. no commentary or explication\" -m gemma-4-31b",
     "g-install": "deno install -gf -n arandu --allow-net --allow-env --config=deno.jsonc src/cli.ts" 
   }
   "permissions": {
