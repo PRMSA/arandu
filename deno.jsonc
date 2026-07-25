@@ -3,21 +3,26 @@
     "@/": "./src/",
     "@openai/openai": "jsr:@openai/openai@^6.46.0",
     "@std/cli": "jsr:@std/cli@^1.0.32",
+    "@std/dotenv": "jsr:@std/dotenv@^0.225.7",
     "@std/fmt": "jsr:@std/fmt@^1.0.10",
     "effect": "npm:effect@^3.21.4",
   },
   "tasks": {
     // --allow-net=\"api.cerebras.ai\" 
-    "run": "deno -P --env-file=.env --env-file=.env.secrets ./src/cli.ts",
-    "comm-msg": "git diff | arandu -p \"message to conventiobal commit with scope. no commentary or explication\" -m gemma-4-31b",
-    "g-install": "deno install -gf -n arandu --allow-net --allow-env --config=deno.jsonc src/cli.ts" 
+    "run": "deno -P ./src/cli.ts",
+    /***
+    * Use com pipes
+    ***/
+    "comm-msg": "arandu -p \"message to conventiobal commit with scope. no commentary or explication\" -m gemma-4-31b",
+    "g-install": "deno install -gf --allow-net --allow-read='./.env','./.env.secrets' --ignore-env --allow-env='ARANDU_*' -n arandu --config=deno.jsonc src/cli.ts" 
   }
   "permissions": {
     "default": {
       "net": {
 	"allow": [
 	  "api.cerebras.ai:443",
-	  "api.novita.ai:443"
+	  "api.novita.ai:443",
+	  "generativelanguage.googleapis.com:443",
 	],
       },
       "env": {
@@ -25,8 +30,15 @@
 	  "ARANDU_API_KEY",
 	  "ARANDU_BASE_URL",
 	],
-	"ignore": true,
+	"ignore": true
       },
+      "read": {
+	"allow": [
+	  "./.env",
+	  "./.env.secrets",
+	],
+	"ignore": true,
+      }
     }
   }
 }

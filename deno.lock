@@ -3,6 +3,7 @@
   "specifiers": {
     "jsr:@openai/openai@^6.46.0": "6.46.0",
     "jsr:@std/cli@^1.0.32": "1.0.32",
+    "jsr:@std/dotenv@~0.225.7": "0.225.7",
     "jsr:@std/fmt@^1.0.10": "1.0.10",
     "jsr:@std/internal@^1.0.14": "1.0.14",
     "npm:@aws-sdk/credential-provider-node@^3.972.47": "3.972.66",
@@ -27,6 +28,9 @@
         "jsr:@std/fmt",
         "jsr:@std/internal"
       ]
+    },
+    "@std/dotenv@0.225.7": {
+      "integrity": "11d8db03ca4ad5aba9eba809f2e8058b2a4f320b7b09fea4b360e162928329e3"
     },
     "@std/fmt@1.0.10": {
       "integrity": "90dfba288802ac6de82fb31d0917eb9e4450b9925b954d5e51fc29ac07419db5"
@@ -284,6 +288,7 @@
     "dependencies": [
       "jsr:@openai/openai@^6.46.0",
       "jsr:@std/cli@^1.0.32",
+      "jsr:@std/dotenv@~0.225.7",
       "jsr:@std/fmt@^1.0.10",
       "npm:effect@^3.21.4"
     ]
