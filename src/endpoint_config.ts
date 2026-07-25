@@ -1,5 +1,16 @@
 import {ClientOptions} from "@openai/openai"
 
+import { loadSync } from "@std/dotenv";
+
+loadSync({
+  envPath: "./.env", 
+  export: true
+});
+loadSync({
+  envPath: "./.env.secrets", 
+  export: true
+});
+
 export function getAPIKey(): string{
   const key: string|undefined = Deno.env.get("ARANDU_API_KEY");
   if(!key){
